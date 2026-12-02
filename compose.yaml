@@ -1,0 +1,24 @@
+# 団体A・団体BのDBの代わりに、PostgreSQLを2つ立てる
+# sample-db/ のSQLで、パッケージを導入済みの既存DBを再現する
+services:
+  db-a:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: patch_user
+      POSTGRES_PASSWORD: change_me
+    ports:
+      - "15432:5432"
+    volumes:
+      - ./sample-db:/docker-entrypoint-initdb.d:ro
+
+  db-b:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: patch_user
+      POSTGRES_PASSWORD: change_me
+    ports:
+      - "15433:5432"
+    volumes:
+      - ./sample-db:/docker-entrypoint-initdb.d:ro

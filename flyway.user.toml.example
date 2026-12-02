@@ -1,0 +1,9 @@
+# このファイルを flyway.user.toml という名前でコピーして使う
+# flyway.user.toml は .gitignore で除外しているので、Gitには入らない
+[environments.dantai_a]
+user = "patch_user"
+password = "change_me"
+
+[environments.dantai_b]
+user = "patch_user"
+password = "change_me"

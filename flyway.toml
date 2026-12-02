@@ -1,0 +1,18 @@
+[flyway]
+cleanDisabled = true            # DBの中身を全部消す clean を禁止する
+failOnMissingLocations = true   # locations に書いたフォルダが無ければ止める
+validateMigrationNaming = true  # ファイル名の書式違いを見逃さない
+
+# サンプルでは compose.yaml で立てた手元のPostgreSQLにつなぐ
+# 実際に使うときは、各団体のDBの接続先に書き換える
+[environments.dantai_a]
+url = "jdbc:postgresql://host.docker.internal:15432/app"
+
+[environments.dantai_a.flyway]
+locations = ["filesystem:patches/common", "filesystem:patches/dantai_a"]
+
+[environments.dantai_b]
+url = "jdbc:postgresql://host.docker.internal:15433/app"
+
+[environments.dantai_b.flyway]
+locations = ["filesystem:patches/common", "filesystem:patches/dantai_b"]

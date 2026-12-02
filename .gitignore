@@ -1,0 +1,2 @@
+# 接続情報（パスワード）はGitに入れない
+flyway.user.toml

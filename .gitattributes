@@ -1,0 +1,2 @@
+# batは改行がCRLFでないと正しく動かないことがあるため
+*.bat text eol=crlf

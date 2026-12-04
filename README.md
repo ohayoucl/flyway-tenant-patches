@@ -22,7 +22,7 @@ flyway-tenant-patches/
 ├── sample-db/                 # 試す用。パッケージ導入済みの既存DBを再現するSQL
 └── .github/
     ├── workflows/
-    │   └── check-patches.yml  # パッチのファイル名と文字コードを検査するCI
+    │   └── check-patches.yml  # パッチとflyway.tomlを検査するCI
     └── scripts/
         └── check_patches.py   # 検査の中身
 ```
@@ -63,10 +63,11 @@ flyway-tenant-patches/
 
 ## CIでの検査
 
-`main` にpushしたときと、プルリクエストを出したときに、GitHub Actionsで `patches/` の中のファイルを検査します。どちらかに引っかかるとCIが失敗し、プルリクエストの該当ファイルにエラーが表示されます。
+`main` にpushしたときと、プルリクエストを出したときに、GitHub Actionsで `patches/` の中のファイルと `flyway.toml` を検査します。どれかに引っかかるとCIが失敗し、プルリクエストの該当ファイルにエラーが表示されます。
 
 - **ファイル名**：`V<年>.<月>.<日>.<連番3桁>__<説明>.sql` の形になっているか（例: `V2026.04.01.001__fix_common_master.sql`）。`v` が小文字、`_` が1つしかない、拡張子が `.sql.txt` になっている、存在しない日付、といった間違いを見つけます。
 - **文字コード**：BOMなしのUTF-8になっているか。Shift_JISで保存したパッチは、当てるときにFlywayがエラーで止まるので、その前に見つけます。
+- **locationsの書き忘れ**：`patches/` の中に、`flyway.toml` のどの `locations` にも含まれないフォルダやファイルがないか。団体のフォルダを足して `locations` に書き忘れると、そのパッチはどの団体にも当たらず、Flywayもエラーにしないので、ここで止めます。
 
 ## 後片付け
 

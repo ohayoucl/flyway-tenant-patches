@@ -14,5 +14,5 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: ファイル名と文字コードを検査する
-        run: python3 .github/scripts/check_patches.py patches
+      - name: ファイル名・文字コード・locationsを検査する
+        run: python3 .github/scripts/check_patches.py patches flyway.toml
